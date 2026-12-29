@@ -4,7 +4,7 @@ import { PassportModule } from '@nestjs/passport';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthService } from './auth.service';
 import { AuthResolver } from './auth.resolver';
-import { User, UserSchema } from './schemas/user.schema';
+import { User, UserSchema } from '../schemas/user.schema';
 import { JwtStrategy } from './guards/jwt.strategy';
 
 @Module({
