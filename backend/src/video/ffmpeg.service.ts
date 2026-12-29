@@ -69,17 +69,26 @@ export class FfmpegService {
         '-y',
         '-i', beforeClip,
         '-i', afterClip,
-        '-filter_complex', filters,
-        '-map', '[vout]',
       ];
 
       if (options.voiceoverPath) {
-        args.push('-i', options.voiceoverPath, '-map', '2:a', '-c:a', 'aac', '-shortest');
+        args.push('-i', options.voiceoverPath);
       } else {
-        args.push('-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100', '-map', '1:a', '-c:a', 'aac', '-shortest');
+        args.push('-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100');
       }
 
-      args.push('-c:v', 'libx264', '-preset', 'medium', '-r', '30', '-movflags', '+faststart', outputPath);
+      args.push(
+        '-filter_complex', filters,
+        '-map', '[vout]',
+        '-map', '2:a',
+        '-c:a', 'aac',
+        '-shortest',
+        '-c:v', 'libx264',
+        '-preset', 'medium',
+        '-r', '30',
+        '-movflags', '+faststart',
+        outputPath,
+      );
 
       await this.run(args);
 
