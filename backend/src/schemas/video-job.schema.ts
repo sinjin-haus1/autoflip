@@ -22,6 +22,21 @@ export class VideoJob extends Document {
   @Prop()
   url: string;
 
+  @Prop()
+  caption?: string;
+
+  @Prop()
+  durationSeconds?: number;
+
+  @Prop()
+  error?: string;
+
+  @Prop({ default: false })
+  published: boolean;
+
+  @Prop()
+  publishedPlatform?: string;
+
   createdAt: Date;
 }
 

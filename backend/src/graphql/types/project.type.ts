@@ -23,11 +23,23 @@ export class ProjectType {
   @Field({ nullable: true })
   afterImage?: string;
 
+  @Field({ nullable: true })
+  businessName?: string;
+
+  @Field({ nullable: true })
+  service?: string;
+
   @Field(() => ProjectStatus)
   status: ProjectStatus;
 
   @Field({ nullable: true })
   videoUrl?: string;
+
+  @Field({ nullable: true })
+  caption?: string;
+
+  @Field({ nullable: true })
+  durationSeconds?: number;
 
   @Field()
   createdAt: Date;

@@ -1,5 +1,5 @@
 import { InputType, Field } from '@nestjs/graphql';
-import { IsEmail, IsNotEmpty } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsOptional, IsUrl } from 'class-validator';
 
 @InputType()
 export class CreateProjectInput {
@@ -8,8 +8,20 @@ export class CreateProjectInput {
   userId: string;
 
   @Field({ nullable: true })
+  @IsOptional()
+  @IsUrl()
   beforeImage?: string;
 
   @Field({ nullable: true })
+  @IsOptional()
+  @IsUrl()
   afterImage?: string;
+
+  @Field({ nullable: true })
+  @IsOptional()
+  businessName?: string;
+
+  @Field({ nullable: true })
+  @IsOptional()
+  service?: string;
 }

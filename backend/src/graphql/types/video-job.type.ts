@@ -26,6 +26,15 @@ export class VideoJobType {
   @Field({ nullable: true })
   url?: string;
 
+  @Field({ nullable: true })
+  caption?: string;
+
+  @Field({ nullable: true })
+  durationSeconds?: number;
+
+  @Field({ nullable: true })
+  error?: string;
+
   @Field()
   createdAt: Date;
 }

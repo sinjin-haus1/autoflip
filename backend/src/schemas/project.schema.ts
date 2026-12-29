@@ -19,11 +19,23 @@ export class Project extends Document {
   @Prop()
   afterImage: string;
 
+  @Prop()
+  businessName?: string;
+
+  @Prop()
+  service?: string;
+
   @Prop({ enum: ProjectStatus, default: ProjectStatus.PENDING })
   status: ProjectStatus;
 
   @Prop()
   videoUrl: string;
+
+  @Prop()
+  caption?: string;
+
+  @Prop()
+  durationSeconds?: number;
 
   createdAt: Date;
 }
