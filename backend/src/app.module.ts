@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import configuration from './config/configuration';
 import { GraphQLApiModule } from './graphql/graphql.module';
 import { CloudinaryModule } from './cloudinary/cloudinary.module';
+import { VideoModule } from './video/video.module';
 import { User, UserSchema } from './schemas/user.schema';
 import { Project, ProjectSchema } from './schemas/project.schema';
 import { VideoJob, VideoJobSchema } from './schemas/video-job.schema';
@@ -28,6 +29,7 @@ import { VideoJob, VideoJobSchema } from './schemas/video-job.schema';
     ]),
     GraphQLApiModule,
     CloudinaryModule,
+    VideoModule,
   ],
 })
 export class AppModule {}
